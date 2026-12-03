@@ -13,6 +13,8 @@
 
 <p align="center">
 <a href="https://drive.google.com/drive/folders/1aZABd15DiGJmmHDnvBbyvdHK6maADfyr"><strong>Дані дослідження (css_dataset)</strong></a> ·
+<a href="https://drive.google.com/drive/folders/1Ka-tXYwQ4wP-PCKzciObshV0LVsTR76a"><strong>Робочі матеріали (dataset)</strong></a>
+</p>
 </p>
 
 ---
