@@ -1,6 +1,6 @@
 <h1 align="center">Трансформація дискусій про російсько-українську війну в Reddit</h1>
 
-<p align="center"><strong>Computational Social Science · НаУКМА · Homework 4 · Team 3</strong></p>
+<p align="center"><strong>Computational Social Science · НаУКМА · Team 3</strong></p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-analysis-3776AB?logo=python&logoColor=white" alt="Python">
