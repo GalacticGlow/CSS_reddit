@@ -169,7 +169,7 @@
 | ML | Python, PyTorch, Transformers, Datasets, Sentence Transformers, scikit-learn, pandas, NumPy, joblib, tqdm |
 | Аналітика та валідація | Google Colab, pandas, NumPy, PyArrow, DuckDB, Matplotlib, Seaborn, scikit-learn, ipywidgets |
 
-Для початкових ML-скриптів потрібно адаптувати локальні шляхи та забезпечити доступ до навчальних CSV, ваг моделей і вхідного збагаченого корпусу. Назву `sentence_transformers.py` збережено відповідно до оригіналу; при локальному запуску вона може перекривати однойменний Python-пакет.
+Для початкових ML-скриптів потрібно адаптувати локальні шляхи та забезпечити доступ до навчальних CSV, ваг моделей і вхідного збагаченого корпусу.
 
 
 ## Обмеження
