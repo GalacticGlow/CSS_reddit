@@ -11,29 +11,19 @@ from tqdm.auto import tqdm
 from sentence_transformers import SentenceTransformer
 from transformers import AutoTokenizer, AutoModelForSequenceClassification
 
-# ============================================================
-# CONFIGURATION — CHANGE THESE PATHS
-# ============================================================
-
 INPUT_CSV = Path(r"C:\PyCharm Python BS\reddit-parser\comments_enriched.csv")
 
 PROJECT_DIR = Path(r"C:\PyCharm Python BS\reddit-parser")
 STANCE_DIR = PROJECT_DIR / "stance_models"
 
-# Point this to the directory containing the saved RoBERTa
-# model files, including config.json and model weights.
 ROBERTA_DIR = PROJECT_DIR / "roberta"
 
 OUTPUT_DIR = PROJECT_DIR / "inference_output"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-# Start with 10,000 rows. Later change to None for the full CSV.
 MAX_ROWS = None
-
-# Number of input rows held in memory per chunk.
 CHUNK_SIZE = 2000
 
-# Batch sizes for neural model inference.
 ROBERTA_BATCH_SIZE = 16
 MPNET_BATCH_SIZE = 32
 MAX_LENGTH = 512
@@ -48,11 +38,6 @@ TARGETS = [
 ]
 
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
-
-
-# ============================================================
-# LOAD MODELS
-# ============================================================
 
 def load_models():
     print(f"Using device: {DEVICE}")
@@ -94,11 +79,6 @@ def load_models():
 
     return tokenizer, roberta, embedder, stance_models
 
-
-# ============================================================
-# ROBERTA: IS THIS COMMENT APPLICABLE?
-# ============================================================
-
 def predict_applicability(texts, tokenizer, model):
     probabilities = []
 
@@ -122,30 +102,18 @@ def predict_applicability(texts, tokenizer, model):
             logits = model(**tokens).logits
             probs = torch.softmax(logits, dim=1)
 
-        # IMPORTANT:
-        # This assumes class ID 1 means "applicable",
-        # as in the original training code.
         probabilities.extend(
             probs[:, 1].cpu().numpy().tolist()
         )
 
     probabilities = np.asarray(probabilities)
-
-    # Same default decision threshold as ordinary binary
-    # classification: applicable if probability >= 0.5.
     predictions = (probabilities >= 0.5).astype(int)
 
     return predictions, probabilities
 
-
-# ============================================================
-# MPNET + LOGISTIC REGRESSION: PREDICT STANCES
-# ============================================================
-
 def predict_stances(texts, applicable_mask, embedder, stance_models):
     results = {}
 
-    # Default predictions for comments deemed not applicable.
     for target in TARGETS:
         results[f"{target}_pred"] = np.full(
             len(texts), "not_applicable", dtype=object
@@ -163,8 +131,6 @@ def predict_stances(texts, applicable_mask, embedder, stance_models):
         texts[i] for i in applicable_indices
     ]
 
-    # Embeddings must use the same model and text construction
-    # as during training.
     embeddings = embedder.encode(
         applicable_texts,
         batch_size=MPNET_BATCH_SIZE,
@@ -176,7 +142,6 @@ def predict_stances(texts, applicable_mask, embedder, stance_models):
     for target, model in stance_models.items():
         predictions = model.predict(embeddings)
 
-        # Logistic Regression supplies class probabilities.
         if hasattr(model, "predict_proba"):
             probabilities = model.predict_proba(embeddings)
             confidence = probabilities.max(axis=1)
@@ -190,11 +155,6 @@ def predict_stances(texts, applicable_mask, embedder, stance_models):
         conf_column[applicable_indices] = confidence
 
     return results
-
-
-# ============================================================
-# PROCESS ONE CHUNK
-# ============================================================
 
 def process_chunk(
     df,
@@ -235,11 +195,6 @@ def process_chunk(
 
     return df
 
-
-# ============================================================
-# MAIN: RESTARTABLE CHUNK PROCESSING
-# ============================================================
-
 def main():
     if not INPUT_CSV.exists():
         raise FileNotFoundError(
@@ -262,7 +217,6 @@ def main():
         INPUT_CSV,
         chunksize=CHUNK_SIZE,
         nrows=MAX_ROWS,
-        # Keep IDs and numeric-looking text intact.
         dtype={"comment_id": "string"},
         low_memory=False,
     )
@@ -271,7 +225,6 @@ def main():
         output_path = OUTPUT_DIR / f"chunk_{chunk_index:06d}.csv"
         temp_path = OUTPUT_DIR / f"chunk_{chunk_index:06d}.tmp"
 
-        # If the completed output exists, do not repeat inference.
         if output_path.exists():
             skipped_chunks += 1
             continue
@@ -286,8 +239,6 @@ def main():
             stance_models,
         )
 
-        # Write to a temporary file first, then rename it.
-        # This prevents an interrupted write from looking complete.
         result.to_csv(temp_path, index=False)
         temp_path.replace(output_path)
 
@@ -306,7 +257,6 @@ def main():
             f"saved: {output_path.name}"
         )
 
-        # Save a small run-status file after every successful chunk.
         status = {
             "input_csv": str(INPUT_CSV),
             "max_rows": MAX_ROWS,
