@@ -24,19 +24,11 @@ from transformers import (
     EarlyStoppingCallback,
 )
 
-# ============================================================
-# 1. CONFIGURATION
-# ============================================================
-
 INPUT_FILE = "/Volumes/css/gold/llm_labeled/model_training_data.csv"
 MODEL_NAME = "FacebookAI/roberta-base"
 OUTPUT_DIR = "/Volumes/css/gold/llm_labeled/ukraine_applicability_finetuned"
 MAX_LENGTH = 512
 SEED = 42
-
-# ============================================================
-# 2. REPRODUCIBILITY
-# ============================================================
 
 random.seed(SEED)
 np.random.seed(SEED)
@@ -48,10 +40,6 @@ if torch.cuda.is_available():
 print("CUDA available:", torch.cuda.is_available())
 if torch.cuda.is_available():
     print("GPU:", torch.cuda.get_device_name(0))
-
-# ============================================================
-# 3. LOAD AND PREPARE DATA
-# ============================================================
 
 df = pd.read_csv(INPUT_FILE)
 
@@ -67,14 +55,10 @@ if missing_columns:
 
 df = df.dropna(subset=["ukraine_stance"]).copy()
 
-# Binary target:
-# 0 = not applicable
-# 1 = applicable
 df["labels"] = (
     df["ukraine_stance"] != "not_applicable"
 ).astype(int)
 
-# Use title + comment as model input
 df["text"] = (
     df["post_title"].fillna("").astype(str)
     + "\n"
@@ -92,10 +76,6 @@ print(
     .value_counts()
 )
 
-# ============================================================
-# 4. TRAIN / TEST SPLIT
-# ============================================================
-
 train_df, test_df = train_test_split(
     df,
     test_size=0.2,
@@ -108,10 +88,6 @@ test_df = test_df.reset_index(drop=True)
 
 print("\nTraining rows:", len(train_df))
 print("Test rows:", len(test_df))
-
-# ============================================================
-# 5. TOKENIZATION
-# ============================================================
 
 tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
 
@@ -148,10 +124,6 @@ data_collator = DataCollatorWithPadding(
     tokenizer=tokenizer
 )
 
-# ============================================================
-# 6. LOAD PRETRAINED CLASSIFICATION MODEL
-# ============================================================
-
 model = AutoModelForSequenceClassification.from_pretrained(
     MODEL_NAME,
     num_labels=2,
@@ -164,10 +136,6 @@ model = AutoModelForSequenceClassification.from_pretrained(
         "applicable": 1,
     },
 )
-
-# ============================================================
-# 7. EVALUATION METRICS
-# ============================================================
 
 def compute_metrics(eval_pred):
     logits, labels = eval_pred
@@ -185,10 +153,6 @@ def compute_metrics(eval_pred):
             labels, predictions, zero_division=0
         ),
     }
-
-# ============================================================
-# 8. TRAINING CONFIGURATION
-# ============================================================
 
 training_args = TrainingArguments(
     output_dir=OUTPUT_DIR,
@@ -216,10 +180,6 @@ training_args = TrainingArguments(
     use_cpu=not torch.cuda.is_available(),
 )
 
-# ============================================================
-# 9. TRAIN
-# ============================================================
-
 trainer = Trainer(
     model=model,
     args=training_args,
@@ -236,10 +196,6 @@ trainer = Trainer(
 )
 
 trainer.train()
-
-# ============================================================
-# 10. EVALUATE
-# ============================================================
 
 pred_output = trainer.predict(test_ds)
 
@@ -280,10 +236,6 @@ print(
         labels=[0, 1],
     )
 )
-
-# ============================================================
-# 11. SAVE MODEL AND TOKENIZER
-# ============================================================
 
 trainer.save_model(OUTPUT_DIR)
 tokenizer.save_pretrained(OUTPUT_DIR)
