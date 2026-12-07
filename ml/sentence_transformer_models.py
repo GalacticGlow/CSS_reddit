@@ -17,10 +17,6 @@ from sklearn.metrics import (
     f1_score,
 )
 
-# ============================================================
-# CONFIGURATION
-# ============================================================
-
 DATA_PATH = Path("model_training_data_final.csv")
 EMBEDDINGS_PATH = Path("mpnet_embeddings.npy")
 OUTPUT_DIR = Path("stance_models")
@@ -41,11 +37,6 @@ RANDOM_STATE = 42
 
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-
-# ============================================================
-# 1. LOAD DATA
-# ============================================================
-
 df = pd.read_csv(DATA_PATH)
 
 required_columns = TEXT_COLUMNS + TARGET_COLUMNS
@@ -55,9 +46,7 @@ missing_columns = [
 
 if missing_columns:
     raise ValueError(f"Missing columns: {missing_columns}")
-
-# Keep this text construction consistent with your previous
-# MPNet experiment.
+    
 titles = df["post_title"].fillna("").astype(str)
 comments = df["comment_text"].fillna("").astype(str)
 
@@ -66,11 +55,6 @@ texts = (
 ).tolist()
 
 print(f"Loaded {len(df):,} comments")
-
-
-# ============================================================
-# 2. GENERATE OR LOAD EMBEDDINGS
-# ============================================================
 
 device = "cuda" if torch.cuda.is_available() else "cpu"
 
@@ -111,11 +95,6 @@ else:
 
 print("Embedding shape:", embeddings.shape)
 
-
-# ============================================================
-# 3. INSPECT LABEL DISTRIBUTIONS
-# ============================================================
-
 print("\n" + "=" * 65)
 print("LABEL DISTRIBUTIONS")
 print("=" * 65)
@@ -127,11 +106,6 @@ for target in TARGET_COLUMNS:
     print(f"\n{target}")
     print(labels.value_counts().to_string())
 
-
-# ============================================================
-# 4. TRAIN AND EVALUATE EACH CLASSIFIER
-# ============================================================
-
 reports = {}
 
 for target in TARGET_COLUMNS:
@@ -140,7 +114,6 @@ for target in TARGET_COLUMNS:
     print(f"TRAINING CLASSIFIER: {target}")
     print("=" * 65)
 
-    # Select rows with an actual label for this target.
     labels = df[target].astype("string").str.strip()
     valid_mask = labels.notna() & labels.ne("")
 
@@ -148,7 +121,6 @@ for target in TARGET_COLUMNS:
     y = labels[valid_mask].astype(str).to_numpy()
     X = embeddings[row_indices]
 
-    # Each stance has its own label distribution.
     class_counts = pd.Series(y).value_counts()
 
     print(f"Labeled rows: {len(y):,}")
@@ -159,7 +131,6 @@ for target in TARGET_COLUMNS:
         print("SKIPPED: Need at least two target classes.")
         continue
 
-    # Stratification requires at least two examples per class.
     if class_counts.min() < 2:
         print(
             "SKIPPED: At least one class has fewer than "
@@ -167,7 +138,6 @@ for target in TARGET_COLUMNS:
         )
         continue
 
-    # This is a held-out evaluation split.
     train_idx, test_idx = train_test_split(
         np.arange(len(y)),
         test_size=TEST_SIZE,
@@ -178,7 +148,6 @@ for target in TARGET_COLUMNS:
     X_train, X_test = X[train_idx], X[test_idx]
     y_train, y_test = y[train_idx], y[test_idx]
 
-    # Lightweight classifier; no transformer fine-tuning.
     model = LogisticRegression(
         max_iter=2000,
         random_state=RANDOM_STATE,
@@ -188,10 +157,6 @@ for target in TARGET_COLUMNS:
     model.fit(X_train, y_train)
 
     predictions = model.predict(X_test)
-
-    # --------------------------------------------------------
-    # EVALUATION
-    # --------------------------------------------------------
 
     accuracy = accuracy_score(y_test, predictions)
 
@@ -240,7 +205,6 @@ for target in TARGET_COLUMNS:
         )
     )
 
-    # Save held-out evaluation results.
     reports[target] = {
         "accuracy": float(accuracy),
         "macro_f1": float(macro_f1),
@@ -251,12 +215,6 @@ for target in TARGET_COLUMNS:
         },
         "classification_report": report,
     }
-
-    # --------------------------------------------------------
-    # REFIT ON ALL AVAILABLE LABELED DATA
-    # --------------------------------------------------------
-    # The evaluation above uses a held-out test set.
-    # For future inference, refit using all labeled examples.
 
     final_model = LogisticRegression(
         max_iter=2000,
@@ -270,11 +228,6 @@ for target in TARGET_COLUMNS:
     joblib.dump(final_model, model_path)
 
     print(f"Saved final classifier: {model_path}")
-
-
-# ============================================================
-# 5. SAVE ALL EVALUATION REPORTS
-# ============================================================
 
 report_path = OUTPUT_DIR / "evaluation_reports.json"
 
