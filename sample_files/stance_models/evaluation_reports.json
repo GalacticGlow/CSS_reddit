@@ -1,0 +1,223 @@
+{
+  "ukraine_stance": {
+    "accuracy": 0.6490825688073395,
+    "macro_f1": 0.48657165580820505,
+    "weighted_f1": 0.6710523026984424,
+    "class_counts": {
+      "not_applicable": 2620,
+      "supportive": 889,
+      "neutral": 702,
+      "critical": 95,
+      "mixed": 53
+    },
+    "classification_report": {
+      "critical": {
+        "precision": 0.19047619047619047,
+        "recall": 0.42105263157894735,
+        "f1-score": 0.26229508196721313,
+        "support": 19.0
+      },
+      "mixed": {
+        "precision": 0.2777777777777778,
+        "recall": 0.9090909090909091,
+        "f1-score": 0.425531914893617,
+        "support": 11.0
+      },
+      "neutral": {
+        "precision": 0.375,
+        "recall": 0.45,
+        "f1-score": 0.4090909090909091,
+        "support": 140.0
+      },
+      "not_applicable": {
+        "precision": 0.8979118329466357,
+        "recall": 0.7385496183206107,
+        "f1-score": 0.8104712041884817,
+        "support": 524.0
+      },
+      "supportive": {
+        "precision": 0.5025641025641026,
+        "recall": 0.550561797752809,
+        "f1-score": 0.5254691689008043,
+        "support": 178.0
+      },
+      "accuracy": 0.6490825688073395,
+      "macro avg": {
+        "precision": 0.44874598075294136,
+        "recall": 0.6138509913486553,
+        "f1-score": 0.48657165580820505,
+        "support": 872.0
+      },
+      "weighted avg": {
+        "precision": 0.7100192819897369,
+        "recall": 0.6490825688073395,
+        "f1-score": 0.6710523026984424,
+        "support": 872.0
+      }
+    }
+  },
+  "russia_stance": {
+    "accuracy": 0.6594036697247706,
+    "macro_f1": 0.5208680303313942,
+    "weighted_f1": 0.6785718026906007,
+    "class_counts": {
+      "not_applicable": 2324,
+      "critical": 1221,
+      "neutral": 746,
+      "supportive": 68
+    },
+    "classification_report": {
+      "critical": {
+        "precision": 0.5951417004048583,
+        "recall": 0.6024590163934426,
+        "f1-score": 0.5987780040733197,
+        "support": 244.0
+      },
+      "neutral": {
+        "precision": 0.3756906077348066,
+        "recall": 0.4563758389261745,
+        "f1-score": 0.4121212121212121,
+        "support": 149.0
+      },
+      "not_applicable": {
+        "precision": 0.8911392405063291,
+        "recall": 0.7569892473118279,
+        "f1-score": 0.8186046511627907,
+        "support": 465.0
+      },
+      "supportive": {
+        "precision": 0.16326530612244897,
+        "recall": 0.5714285714285714,
+        "f1-score": 0.25396825396825395,
+        "support": 14.0
+      },
+      "accuracy": 0.6594036697247706,
+      "macro avg": {
+        "precision": 0.5063092136921108,
+        "recall": 0.596813168515004,
+        "f1-score": 0.5208680303313942,
+        "support": 872.0
+      },
+      "weighted avg": {
+        "precision": 0.7085526795555377,
+        "recall": 0.6594036697247706,
+        "f1-score": 0.6785718026906007,
+        "support": 872.0
+      }
+    }
+  },
+  "western_support_stance": {
+    "accuracy": 0.7477064220183486,
+    "macro_f1": 0.4540233129378174,
+    "weighted_f1": 0.7878782218909749,
+    "class_counts": {
+      "not_applicable": 3656,
+      "neutral": 262,
+      "supportive": 257,
+      "critical": 131,
+      "mixed": 53
+    },
+    "classification_report": {
+      "critical": {
+        "precision": 0.1694915254237288,
+        "recall": 0.38461538461538464,
+        "f1-score": 0.23529411764705882,
+        "support": 26.0
+      },
+      "mixed": {
+        "precision": 0.36,
+        "recall": 0.8181818181818182,
+        "f1-score": 0.5,
+        "support": 11.0
+      },
+      "neutral": {
+        "precision": 0.23469387755102042,
+        "recall": 0.4339622641509434,
+        "f1-score": 0.304635761589404,
+        "support": 53.0
+      },
+      "not_applicable": {
+        "precision": 0.968595041322314,
+        "recall": 0.801641586867305,
+        "f1-score": 0.8772455089820359,
+        "support": 731.0
+      },
+      "supportive": {
+        "precision": 0.2823529411764706,
+        "recall": 0.47058823529411764,
+        "f1-score": 0.35294117647058826,
+        "support": 51.0
+      },
+      "accuracy": 0.7477064220183486,
+      "macro avg": {
+        "precision": 0.40302667709470674,
+        "recall": 0.5817978578219138,
+        "f1-score": 0.4540233129378174,
+        "support": 872.0
+      },
+      "weighted avg": {
+        "precision": 0.8523492320846704,
+        "recall": 0.7477064220183486,
+        "f1-score": 0.7878782218909749,
+        "support": 872.0
+      }
+    }
+  },
+  "war_position": {
+    "accuracy": 0.615681233933162,
+    "macro_f1": 0.4525183040220634,
+    "weighted_f1": 0.631672743241833,
+    "class_counts": {
+      "not_applicable": 1390,
+      "neutral_or_mixed": 1286,
+      "supports_ukraine": 1147,
+      "supports_russia": 44,
+      "opposes_war": 22
+    },
+    "classification_report": {
+      "neutral_or_mixed": {
+        "precision": 0.5625,
+        "recall": 0.490272373540856,
+        "f1-score": 0.5239085239085239,
+        "support": 257.0
+      },
+      "not_applicable": {
+        "precision": 0.8275862068965517,
+        "recall": 0.7769784172661871,
+        "f1-score": 0.8014842300556586,
+        "support": 278.0
+      },
+      "opposes_war": {
+        "precision": 0.16666666666666666,
+        "recall": 1.0,
+        "f1-score": 0.2857142857142857,
+        "support": 4.0
+      },
+      "supports_russia": {
+        "precision": 0.046511627906976744,
+        "recall": 0.2222222222222222,
+        "f1-score": 0.07692307692307693,
+        "support": 9.0
+      },
+      "supports_ukraine": {
+        "precision": 0.5796460176991151,
+        "recall": 0.5695652173913044,
+        "f1-score": 0.5745614035087719,
+        "support": 230.0
+      },
+      "accuracy": 0.615681233933162,
+      "macro avg": {
+        "precision": 0.4365821038338621,
+        "recall": 0.611807646084114,
+        "f1-score": 0.4525183040220634,
+        "support": 778.0
+      },
+      "weighted avg": {
+        "precision": 0.6542870448661534,
+        "recall": 0.615681233933162,
+        "f1-score": 0.631672743241833,
+        "support": 778.0
+      }
+    }
+  }
+}
