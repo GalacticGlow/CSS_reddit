@@ -596,3 +596,6 @@
 
 
 #retention .ret-full{margin-top:18px;border-top:1px solid var(--line);padding-top:9px}#retention .ret-full summary{color:var(--accent);font-size:14px;cursor:pointer;width:max-content;max-width:100%}#retention .ret-full .original{display:block;width:100%;height:auto;max-height:65vh;object-fit:contain;object-position:left top;margin-top:10px}#retention .ret-full[open] .when-closed,#retention .ret-full:not([open]) .when-open{display:none}
+svg image {
+    display: none;
+}
